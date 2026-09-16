@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900;
+    font-family: 'Poppins', 'Inter', sans-serif;
+  }
+}
+
+.travel-shell {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 22px 22px, rgba(2, 132, 199, 0.12) 0 4px, transparent 5px),
+    linear-gradient(135deg, transparent 47%, rgba(14, 165, 233, 0.07) 48% 52%, transparent 53%),
+    linear-gradient(45deg, transparent 47%, rgba(99, 102, 241, 0.045) 48% 52%, transparent 53%);
+  background-size: 128px 128px, 176px 176px, 176px 176px;
+}
+
+.travel-hero {
+  background: linear-gradient(180deg, rgba(248, 250, 255, 0.72), rgba(255, 255, 255, 0.94));
+}
+
+.travel-auth-shell {
+  background-color: #fffaf0;
+  background-image: linear-gradient(rgba(255, 250, 240, 0.55), rgba(255, 250, 240, 0.55)), url('https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?auto=format&fit=crop&w=1800&q=85');
+  background-position: center;
+  background-size: cover;
+}
+
+.travel-auth-card {
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+}
+
+.travel-search-card {
+  box-shadow: 0 24px 60px rgba(51, 65, 85, 0.16);
+}
+
+.travel-search-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, #0284c7, #38bdf8, #6366f1);
+}
+
+.travel-field {
+  background: rgba(248, 250, 252, 0.82);
+}
+
+.airline-card {
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.airline-card:hover {
+  box-shadow: 0 24px 34px rgba(51, 65, 85, 0.18);
+}
+
+.airline-rail {
+  scroll-padding-inline: 1rem;
+}
+
+.airline-card-arrow {
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.airline-card:hover .airline-card-arrow {
+  transform: translateX(3px);
+  background-color: #0284c7;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-panel-dark {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Floating animation */
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero-plane-stage {
+  perspective: 1400px;
+  height: clamp(300px, 38vw, 460px);
+  overflow: hidden;
+}
+
+.hero-plane-card {
+  position: relative;
+  transform: rotateX(5deg) rotateY(-4deg) rotateZ(-1deg);
+  transform-style: preserve-3d;
+  transition: transform 500ms ease, filter 500ms ease;
+  filter: drop-shadow(0 30px 24px rgba(30, 41, 59, 0.2));
+}
+
+.hero-plane-card:hover {
+  transform: rotateX(2deg) rotateY(0deg) rotateZ(0deg) translateY(-6px);
+  filter: drop-shadow(0 38px 30px rgba(30, 41, 59, 0.24));
+}
+
+.hero-plane-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin-left: 0;
+  border-radius: 2rem;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 26px 18px rgba(15, 23, 42, 0.2));
+  transform: scale(1.18);
+  transform-origin: center center;
+}
+
+.hero-plane-highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.18), transparent 35%, transparent 70%, rgba(255, 255, 255, 0.06));
+  transform: translateZ(10px);
+}
+
+@media (max-width: 640px) {
+  .hero-plane-card {
+    transform: rotateX(3deg) rotateY(-2deg);
+  }
+
+  .hero-plane-image {
+    width: 100%;
+    height: 100%;
+    margin-left: 0;
+    transform: scale(1.12);
+    border-radius: 1.5rem;
+  }
+
+  .hero-plane-highlight {
+    border-radius: 1.2rem;
+  }
+}
+
+/* Pulse glow effect */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
+  }
+}
+
+.glow-indigo {
+  animation: glow 3s ease-in-out infinite;
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

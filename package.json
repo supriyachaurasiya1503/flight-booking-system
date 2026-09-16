@@ -1,0 +1,26 @@
+{
+  "name": "nextstop-airline-booking",
+  "version": "1.0.0",
+  "description": "NextStop - Production-ready, GitHub-quality Full-Stack Airline Booking System",
+  "main": "server/server.js",
+  "scripts": {
+    "install-all": "npm install && npm install --prefix client && npm install --prefix server",
+    "dev": "concurrently \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
+    "start": "npm run start --prefix server",
+    "lint": "npm run lint --prefix client && npm run lint --prefix server"
+  },
+  "keywords": [
+    "airline",
+    "booking-system",
+    "react",
+    "express",
+    "mongodb",
+    "fullstack"
+  ],
+  "author": "Maulana Azad National Institute of Technology (MANIT) Team",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
